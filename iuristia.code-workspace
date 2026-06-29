@@ -1,0 +1,43 @@
+{
+  "folders": [
+    { "name": "IURISTIA", "path": "." },
+    { "name": "Frontend · React", "path": "frontend" },
+    { "name": "Backend · Java", "path": "backend" }
+  ],
+  "settings": {
+    "editor.formatOnSave": true,
+    "files.exclude": {
+      "**/node_modules": true,
+      "**/target": true,
+      "**/dist": true
+    },
+    "java.configuration.updateBuildConfiguration": "automatic"
+  },
+  "extensions": {
+    "recommendations": [
+      "dbaeumer.vscode-eslint",
+      "esbenp.prettier-vscode",
+      "vscjava.vscode-java-pack",
+      "vmware.vscode-spring-boot"
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Frontend: iniciar",
+        "type": "shell",
+        "command": "pnpm dev",
+        "options": { "cwd": "${workspaceFolder:Frontend · React}" },
+        "problemMatcher": []
+      },
+      {
+        "label": "Backend: iniciar",
+        "type": "shell",
+        "command": ".\\mvnw.cmd spring-boot:run",
+        "options": { "cwd": "${workspaceFolder:Backend · Java}" },
+        "problemMatcher": ["$javac"]
+      }
+    ]
+  }
+}
